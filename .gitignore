@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+~$*
+report_assets/
+.ipynb_checkpoints/
