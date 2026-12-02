@@ -36,10 +36,10 @@ ACCENT_LAVENDER  = "#A89CC8"
 ACCENT_SAGE      = "#94B49A"
 ACCENT_ROSE      = "#D69AA5"
 ACCENT_AMBER     = "#D6AD70"
-BG_MAIN          = "#F7F8FA"
+BG_MAIN          = "#FFFFFF"
 BG_SECONDARY     = "#F0F2F5"
 SURFACE          = "#FFFFFF"
-SIDEBAR_BG       = "#F1F3F6"
+SIDEBAR_BG       = "#FFFFFF"
 TEXT_PRIMARY     = "#263445"
 TEXT_SECONDARY   = "#637083"
 TEXT_MUTED       = "#8993A2"
@@ -110,9 +110,9 @@ st.markdown(f"""
     --warning:          {STATUS_WARNING};
     --error:            {STATUS_ERROR};
     --info:             {STATUS_INFO};
-    --radius-sm:        6px;
-    --radius-md:        10px;
-    --radius-lg:        14px;
+    --radius-sm:        0px;
+    --radius-md:        0px;
+    --radius-lg:        0px;
     --shadow-card:      0 1px 4px rgba(38, 52, 69, 0.06), 0 0 0 1px {BORDER};
     --shadow-card-hover:0 3px 10px rgba(38, 52, 69, 0.09), 0 0 0 1px {BORDER_STRONG};
     --transition:       150ms ease;
@@ -124,8 +124,15 @@ st.markdown(f"""
 /* ── Global reset & base ─────────────────────────────────────────────── */
 *, *::before, *::after {{ box-sizing: border-box; }}
 
-html, body, .stApp {{
-    background-color: var(--bg) !important;
+html, body, .stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"],
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div {{
+    background-color: #FFFFFF !important;
     color: var(--text-primary);
     font-family: var(--font-ui);
     font-size: 15px;
@@ -134,8 +141,11 @@ html, body, .stApp {{
 }}
 
 /* ── Sidebar ─────────────────────────────────────────────────────────── */
-[data-testid="stSidebar"] {{
-    background-color: var(--sidebar-bg) !important;
+[data-testid="stSidebar"],
+[data-testid="stSidebarContent"],
+[data-testid="stSidebarHeader"],
+[data-testid="stSidebar"] > div {{
+    background-color: #FFFFFF !important;
     border-right: 1px solid var(--border) !important;
 }}
 [data-testid="stSidebar"] > div:first-child {{
@@ -294,7 +304,7 @@ h1, h2, h3, h4 {{
     box-shadow: none;
 }}
 .stTabs [data-baseweb="tab"] {{
-    border-radius: 7px;
+    border-radius: 0px !important;
     padding: 8px 20px;
     font-size: 13px;
     font-weight: 500;
@@ -456,7 +466,7 @@ hr {{
     background: var(--secondary-soft);
     display: inline-block;
     padding: 2px 8px;
-    border-radius: 4px;
+    border-radius: 0px;
     margin-bottom: 8px;
     letter-spacing: 0.5px;
 }}
@@ -588,9 +598,38 @@ hr {{
 
 /* ── Scrollbar ───────────────────────────────────────────────────────── */
 ::-webkit-scrollbar {{ width: 6px; height: 6px; }}
-::-webkit-scrollbar-track {{ background: var(--bg-secondary); border-radius: 3px; }}
-::-webkit-scrollbar-thumb {{ background: var(--border-strong); border-radius: 3px; }}
+::-webkit-scrollbar-track {{ background: var(--bg-secondary); border-radius: 0px; }}
+::-webkit-scrollbar-thumb {{ background: var(--border-strong); border-radius: 0px; }}
 ::-webkit-scrollbar-thumb:hover {{ background: var(--text-disabled); }}
+
+/* ── Retro sharp corners across all rectangular widgets & containers ──── */
+.metric-card,
+.predict-card,
+.sidebar-info,
+.method-card,
+[data-testid="stFileUploader"],
+[data-testid="stFileUploaderDropzone"],
+[data-testid="stFileUploaderDropzone"] button,
+[data-testid="stAlert"],
+[data-testid="stDataFrame"],
+[data-testid="stPlotlyChart"],
+[data-testid="stExpander"],
+[data-testid="stExpander"] > details,
+[data-baseweb="select"] > div,
+[data-baseweb="input"],
+[data-baseweb="base-input"],
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+[data-baseweb="tag"],
+[data-testid="stNumberInput"] > div,
+[data-testid="stNumberInput"] button,
+[data-testid="stTextInput"] > div,
+[data-testid="stButton"] button,
+[data-testid="stDownloadButton"] button,
+.stTabs [data-baseweb="tab-list"],
+.stTabs [data-baseweb="tab"] {{
+    border-radius: 0px !important;
+}}
 
 /* ── Responsive resizable Summary Statistics + Graphs split ───────────── */
 [data-testid="stHorizontalBlock"]:has(.dv-split-stats) {{
@@ -627,7 +666,7 @@ hr {{
     position: absolute;
     width: 4px;
     height: 36px;
-    border-radius: 2px;
+    border-radius: 0px;
     background: var(--border-strong);
     transition: background-color 150ms ease;
 }}
@@ -968,7 +1007,7 @@ if page == "Overview":
         fig = px.imshow(
             corr, text_auto=".2f",
             # Perceptually uniform sequential diverging palette — no rainbow
-            color_continuous_scale=[[0, "#C97F83"], [0.5, "#F7F8FA"], [1, "#526C91"]],
+            color_continuous_scale=[[0, "#C97F83"], [0.5, "#FFFFFF"], [1, "#526C91"]],
             zmin=-1, zmax=1, aspect="auto",
         )
         fig.update_traces(textfont=dict(size=10, color=TEXT_PRIMARY))

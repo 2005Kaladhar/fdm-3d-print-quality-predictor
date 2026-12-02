@@ -1,7 +1,9 @@
 [theme]
 base="light"
 primaryColor="#526C91"
-backgroundColor="#F7F8FA"
-secondaryBackgroundColor="#F1F3F6"
+backgroundColor="#FFFFFF"
+secondaryBackgroundColor="#FFFFFF"
 textColor="#263445"
 font="sans serif"
+baseRadius="0px"
+buttonRadius="0px"
